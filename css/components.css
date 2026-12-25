@@ -1,0 +1,619 @@
+/* ==========================================================
+   CYBER SAFETY QUEST — Futuristic UI Components
+   ========================================================== */
+
+/* Branding & Titles */
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--neon-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-emblem {
+  width: 78px;
+  height: 78px;
+  filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.55));
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+.game-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(95deg, #e0f7ff 0%, #00f0ff 38%, #c084fc 72%, #ff2e93 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(0, 240, 255, 0.35));
+}
+
+.game-subtitle {
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.45;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.38);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+  padding-bottom: 10px;
+}
+
+/* Stat Pills */
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 14, 34, 0.78);
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+
+.stat-pill .label {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.stat-pill .value {
+  color: var(--neon-cyan);
+  font-weight: 700;
+}
+
+.stat-pill.danger .value {
+  color: var(--neon-unsafe);
+}
+
+.stat-pill.safe .value {
+  color: var(--neon-safe);
+}
+
+.stat-pill.amber .value {
+  color: var(--neon-amber);
+}
+
+/* Buttons */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  overflow: hidden;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-primary-hero {
+  padding: 15px 28px;
+  font-size: 1.06rem;
+  background: linear-gradient(120deg, #00c6ff 0%, #6c5ce7 55%, #ff2e93 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 28px rgba(0, 198, 255, 0.36), 0 0 24px rgba(108, 92, 231, 0.34);
+}
+
+.btn-primary-hero:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(0, 240, 255, 0.5), 0 0 32px rgba(255, 46, 147, 0.35);
+}
+
+.btn-secondary {
+  background: rgba(14, 24, 56, 0.85);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: rgba(24, 40, 88, 0.92);
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  transform: translateY(-1px);
+}
+
+.btn-purple {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.85), rgba(157, 78, 221, 0.72));
+  border: 1px solid rgba(216, 180, 254, 0.45);
+  color: #fff;
+  box-shadow: var(--glow-purple);
+}
+
+.btn-purple:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, rgba(255, 51, 102, 0.25), rgba(185, 28, 72, 0.4));
+  border: 1px solid rgba(255, 51, 102, 0.6);
+  color: #ffd6e0;
+}
+
+.btn-danger:hover {
+  background: rgba(255, 51, 102, 0.45);
+  box-shadow: var(--glow-unsafe);
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background: rgba(12, 20, 48, 0.86);
+  border: 1px solid var(--border-subtle);
+  font-size: 1.08rem;
+}
+
+.btn-icon:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+/* Gameplay Control Buttons */
+.btn-touch {
+  min-width: 58px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  background: rgba(10, 18, 44, 0.84);
+  border: 1.5px solid rgba(0, 240, 255, 0.45);
+  color: var(--neon-cyan);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  touch-action: manipulation;
+}
+
+.btn-touch:active,
+.btn-touch.pressed {
+  background: rgba(0, 240, 255, 0.28);
+  box-shadow: var(--glow-cyan);
+  transform: scale(0.95);
+}
+
+.btn-pulse {
+  padding: 0 18px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  border-color: var(--neon-purple);
+  color: #e9d5ff;
+  background: rgba(88, 28, 135, 0.48);
+}
+
+.btn-classify {
+  min-width: 152px;
+  height: 58px;
+  padding: 0 22px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  backdrop-filter: blur(6px);
+  transition: transform 0.12s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  touch-action: manipulation;
+}
+
+.btn-classify:active {
+  transform: scale(0.95);
+}
+
+.btn-safe {
+  background: linear-gradient(140deg, rgba(0, 245, 160, 0.26), rgba(0, 168, 112, 0.56));
+  border: 2px solid var(--neon-safe);
+  color: #e6fff6;
+  box-shadow: 0 0 22px rgba(0, 245, 160, 0.28);
+}
+
+.btn-safe:hover {
+  filter: brightness(1.16);
+  box-shadow: var(--glow-safe);
+  transform: translateY(-2px);
+}
+
+.btn-unsafe {
+  background: linear-gradient(140deg, rgba(255, 51, 102, 0.28), rgba(185, 28, 72, 0.58));
+  border: 2px solid var(--neon-unsafe);
+  color: #ffe4ec;
+  box-shadow: 0 0 22px rgba(255, 51, 102, 0.3);
+}
+
+.btn-unsafe:hover {
+  filter: brightness(1.16);
+  box-shadow: var(--glow-unsafe);
+  transform: translateY(-2px);
+}
+
+.key-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+
+/* Info / Guide Cards */
+.info-card {
+  background: rgba(8, 14, 34, 0.72);
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.info-card h3 {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 8px;
+}
+
+.info-card.safe-card {
+  border-color: rgba(0, 245, 160, 0.35);
+}
+.info-card.safe-card h3 {
+  color: var(--neon-safe);
+}
+
+.info-card.unsafe-card {
+  border-color: rgba(255, 51, 102, 0.35);
+}
+.info-card.unsafe-card h3 {
+  color: var(--neon-unsafe);
+}
+
+.info-card ul {
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.info-card li::before {
+  content: "▸ ";
+  color: var(--neon-cyan);
+}
+.info-card.safe-card li::before {
+  color: var(--neon-safe);
+}
+.info-card.unsafe-card li::before {
+  color: var(--neon-unsafe);
+}
+
+/* Level Selection Cards */
+.level-card {
+  position: relative;
+  text-align: left;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(12, 22, 54, 0.9), rgba(22, 14, 48, 0.88));
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.level-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.level-card.hard {
+  border-color: rgba(255, 46, 147, 0.42);
+}
+
+.level-card.hard:hover {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 22px rgba(255, 46, 147, 0.4);
+}
+
+.level-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  align-self: flex-start;
+  background: rgba(0, 240, 255, 0.16);
+  color: var(--neon-cyan);
+}
+
+.level-tag.hard {
+  background: rgba(255, 51, 102, 0.2);
+  color: #ff85a2;
+}
+
+.level-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+}
+
+.level-card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.level-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--neon-amber);
+}
+
+/* 24-Phase Tile Buttons */
+.phase-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(10, 18, 44, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  text-align: left;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.phase-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+}
+
+.phase-tile.level-2 {
+  border-color: rgba(157, 78, 221, 0.38);
+}
+
+.phase-tile.boss {
+  border-color: rgba(255, 51, 102, 0.65);
+  background: linear-gradient(145deg, rgba(45, 8, 30, 0.88), rgba(20, 10, 42, 0.92));
+}
+
+.phase-tile.cleared {
+  border-color: rgba(0, 245, 160, 0.55);
+}
+
+.phase-tile .p-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--neon-cyan);
+  font-weight: 700;
+}
+
+.phase-tile.boss .p-num {
+  color: var(--neon-unsafe);
+}
+
+.phase-tile .p-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.phase-tile .p-meta {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.phase-tile .p-stars {
+  color: var(--neon-amber);
+  font-size: 0.76rem;
+  letter-spacing: 1px;
+}
+
+/* Stat Boxes for Results */
+.stat-box {
+  background: rgba(8, 14, 34, 0.76);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  border-radius: var(--radius-sm);
+  padding: 12px 10px;
+}
+
+.stat-box .s-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.stat-box .s-val {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--neon-cyan);
+  margin-top: 3px;
+}
+
+.stat-box.safe .s-val {
+  color: var(--neon-safe);
+}
+.stat-box.danger .s-val {
+  color: var(--neon-unsafe);
+}
+.stat-box.gold .s-val {
+  color: var(--neon-amber);
+}
+
+/* Victory Banner */
+.victory-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--neon-safe);
+  background: linear-gradient(90deg, rgba(0, 245, 160, 0.14), rgba(0, 240, 255, 0.14));
+  color: #e6fff6;
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-shadow: 0 0 12px rgba(0, 245, 160, 0.5);
+  margin: 8px 0;
+}
+
+/* Interactive Threat Challenge Modal (Phishing / Fake Login / Download / Prize / Password) */
+.threat-modal {
+  width: min(560px, 100%);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, rgba(24, 8, 28, 0.96), rgba(10, 14, 38, 0.96));
+  border: 2px solid var(--neon-unsafe);
+  box-shadow: 0 0 40px rgba(255, 51, 102, 0.42), 0 24px 60px rgba(0, 0, 0, 0.72);
+  text-align: left;
+  animation: modalPop 0.22s ease-out;
+}
+
+.threat-modal.password-mode {
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 40px rgba(157, 78, 221, 0.42), 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+.threat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 51, 102, 0.2);
+  border: 1px solid rgba(255, 51, 102, 0.6);
+  color: #ff85a2;
+  margin-bottom: 10px;
+}
+
+.threat-modal.password-mode .threat-badge {
+  background: rgba(157, 78, 221, 0.22);
+  border-color: var(--neon-purple);
+  color: #e9d5ff;
+}
+
+.threat-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.threat-artifact {
+  background: rgba(4, 7, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: #d6e4ff;
+  margin-bottom: 10px;
+  word-break: break-word;
+  line-height: 1.45;
+}
+
+.threat-prompt {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.threat-choices {
+  display: grid;
+  gap: 8px;
+}
+
+.threat-choice-btn {
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(18, 28, 62, 0.86);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.threat-choice-btn:hover {
+  border-color: var(--neon-cyan);
+  background: rgba(30, 48, 102, 0.94);
+  transform: translateX(3px);
+}
+
+.threat-timer-bar {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.threat-timer-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--neon-amber), var(--neon-unsafe));
+  transition: width 0.08s linear;
+}
