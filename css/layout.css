@@ -183,9 +183,9 @@
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 10px;
   text-align: left;
-  margin: 16px 0;
+  margin: 10px 0 12px;
 }
 
 /* Level Cards Grid */
