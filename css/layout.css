@@ -1,0 +1,273 @@
+/* ==========================================================
+   CYBER SAFETY QUEST — Responsive Desktop & Mobile Layout
+   ========================================================== */
+
+#game-shell {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-void);
+}
+
+#arena-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: var(--z-canvas);
+}
+
+/* Subtle CRT / Cyber scanline overlay */
+.scanline-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 3px,
+    rgba(0, 240, 255, 0.018) 4px
+  );
+  opacity: 0.7;
+}
+
+.vignette-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 58%, rgba(3, 5, 14, 0.68) 100%);
+}
+
+/* Screen Containers */
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  transform: scale(0.985);
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.screen.backdrop-blur {
+  background: rgba(5, 8, 22, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.screen.backdrop-heavy {
+  background: rgba(4, 7, 18, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Menu Card */
+.menu-container {
+  width: min(760px, 100%);
+  max-height: 92dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, rgba(10, 17, 42, 0.84), rgba(19, 12, 46, 0.8));
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), var(--glow-cyan);
+  text-align: center;
+}
+
+.panel-wide {
+  width: min(980px, 100%);
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(9, 15, 38, 0.92), rgba(20, 12, 46, 0.9));
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), var(--glow-purple);
+}
+
+.panel-narrow {
+  width: min(520px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 28px 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(10, 17, 42, 0.94), rgba(22, 13, 50, 0.92));
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.68), var(--glow-cyan);
+  text-align: center;
+}
+
+.menu-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(500px, 100%);
+}
+
+.menu-actions .btn-primary-hero {
+  grid-column: 1 / -1;
+}
+
+.menu-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Bottom Controls Dock during gameplay */
+.action-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: var(--z-controls);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  pointer-events: none;
+}
+
+.action-dock.visible {
+  display: flex;
+}
+
+.dock-row {
+  width: min(1040px, 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.dock-row > * {
+  pointer-events: auto;
+}
+
+.move-pad {
+  display: flex;
+  gap: 8px;
+}
+
+.answer-pad {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Two-column guide grid */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+  margin: 16px 0;
+}
+
+/* Level Cards Grid */
+.level-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 18px;
+}
+
+/* 24-Phase Selector Grid */
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+  max-height: 44dvh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Tablet & Mobile Responsive Rules */
+@media (max-width: 780px) {
+  .menu-container {
+    padding: 20px 16px;
+    gap: 14px;
+  }
+
+  .panel-wide {
+    padding: 16px;
+  }
+
+  .guide-grid,
+  .level-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .phase-grid {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    max-height: 38dvh;
+  }
+
+  .dock-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .move-pad {
+    justify-content: space-between;
+  }
+
+  .answer-pad {
+    justify-content: stretch;
+  }
+
+  .answer-pad .btn-classify {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
