@@ -1,0 +1,164 @@
+/* ==========================================================
+   CYBER SAFETY QUEST — Animations & Glitch Effects
+   ========================================================== */
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseUrgent {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 14px rgba(255, 51, 102, 0.55);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 28px rgba(255, 51, 102, 0.9);
+  }
+}
+
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes glitchShift {
+  0%,
+  92%,
+  100% {
+    text-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+    transform: translate(0, 0);
+  }
+  94% {
+    text-shadow: -2px 0 var(--neon-pink), 2px 0 var(--neon-cyan);
+    transform: translate(1px, -1px);
+  }
+  96% {
+    text-shadow: 2px 0 var(--neon-pink), -2px 0 var(--neon-safe);
+    transform: translate(-1px, 1px);
+  }
+}
+
+.glitch-title {
+  animation: glitchShift 4.8s infinite;
+}
+
+@keyframes shimmerBorder {
+  0% {
+    border-color: rgba(0, 240, 255, 0.4);
+  }
+  50% {
+    border-color: rgba(157, 78, 221, 0.72);
+  }
+  100% {
+    border-color: rgba(0, 240, 255, 0.4);
+  }
+}
+
+.glow-cycle {
+  animation: shimmerBorder 3.6s ease-in-out infinite;
+}
+
+@keyframes damageFlash {
+  0% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.damage-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 42%, rgba(255, 30, 86, 0.65) 100%);
+  opacity: 0;
+}
+
+.damage-vignette.flash {
+  animation: damageFlash 0.36s ease-out forwards;
+}
+
+.shield-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 48%, rgba(0, 245, 160, 0.42) 100%);
+  opacity: 0;
+}
+
+.shield-vignette.flash {
+  animation: damageFlash 0.32s ease-out forwards;
+}
+
+/* Phase announcement splash */
+#phase-banner {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%) scale(0.9);
+  z-index: 25;
+  pointer-events: none;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  padding: 16px 34px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, transparent, rgba(7, 14, 38, 0.92) 18%, rgba(7, 14, 38, 0.92) 82%, transparent);
+  border-top: 1px solid var(--neon-cyan);
+  border-bottom: 1px solid var(--neon-purple);
+}
+
+#phase-banner.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#phase-banner .pb-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: var(--neon-amber);
+  text-transform: uppercase;
+}
+
+#phase-banner .pb-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3.8vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.7);
+}
+
+#phase-banner .pb-sub {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-emblem,
+  .glitch-title,
+  .glow-cycle,
+  .hud-chip.timer.urgent {
+    animation: none;
+  }
+}
