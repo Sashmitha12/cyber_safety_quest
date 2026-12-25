@@ -1,0 +1,322 @@
+/* ==========================================================
+   CYBER SAFETY QUEST — Futuristic Game HUD
+   ========================================================== */
+
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-hud);
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0
+    max(12px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+#hud.visible {
+  display: flex;
+}
+
+.hud-top-bar {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-cluster {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hud-cluster.right {
+  justify-content: flex-end;
+}
+
+.hud-cluster > button {
+  pointer-events: auto;
+}
+
+.hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  background: rgba(7, 12, 30, 0.8);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.hud-chip .k {
+  color: var(--text-muted);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hud-chip .v {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.hud-chip.score .v {
+  color: var(--neon-cyan);
+}
+.hud-chip.correct .v {
+  color: var(--neon-safe);
+}
+.hud-chip.wrong .v {
+  color: var(--neon-unsafe);
+}
+.hud-chip.combo .v {
+  color: var(--neon-amber);
+}
+
+.hud-chip.timer {
+  padding: 7px 14px;
+  border-color: rgba(0, 240, 255, 0.45);
+  background: rgba(8, 14, 38, 0.88);
+  font-size: 0.92rem;
+}
+
+.hud-chip.timer.urgent {
+  border-color: var(--neon-unsafe);
+  color: #ffccd8;
+  box-shadow: var(--glow-unsafe);
+  animation: pulseUrgent 0.7s ease-in-out infinite;
+}
+
+.lives-display {
+  display: inline-flex;
+  gap: 3px;
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+.life-heart {
+  color: var(--neon-unsafe);
+  filter: drop-shadow(0 0 6px rgba(255, 51, 102, 0.75));
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.life-heart.lost {
+  opacity: 0.2;
+  filter: none;
+  transform: scale(0.8);
+}
+
+/* Phase & Progress Sub-bar */
+.hud-progress-wrap {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hud-phase-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  padding: 0 2px;
+}
+
+.hud-phase-name {
+  color: var(--neon-cyan);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hud-accuracy-tag {
+  color: var(--neon-amber);
+  font-weight: 700;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 12, 30, 0.82);
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-safe));
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+  transition: width 0.22s ease;
+}
+
+/* Active Locked Card Preview Banner (guarantees crisp readability on all devices!) */
+.active-card-banner {
+  width: min(640px, 94%);
+  margin: 0 auto;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 15, 38, 0.9);
+  border: 1.5px solid rgba(0, 240, 255, 0.55);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), var(--glow-cyan);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+}
+
+.active-card-banner.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.active-card-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 2px;
+}
+
+.active-card-text {
+  font-family: var(--font-ui);
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.active-card-hint {
+  font-size: 0.76rem;
+  color: var(--neon-amber);
+  margin-top: 2px;
+}
+
+/* Feedback Toast (1-line educational tip on right/wrong) */
+#toast-banner {
+  position: absolute;
+  left: 50%;
+  top: 138px;
+  transform: translate(-50%, -10px);
+  z-index: var(--z-toast);
+  max-width: min(560px, 92vw);
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+#toast-banner.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#toast-banner.good {
+  background: rgba(0, 48, 34, 0.9);
+  border: 1px solid var(--neon-safe);
+  color: #d1fae5;
+  box-shadow: var(--glow-safe);
+}
+
+#toast-banner.bad {
+  background: rgba(62, 10, 26, 0.92);
+  border: 1px solid var(--neon-unsafe);
+  color: #ffe4e6;
+  box-shadow: var(--glow-unsafe);
+}
+
+#toast-banner.info {
+  background: rgba(16, 22, 58, 0.92);
+  border: 1px solid var(--neon-cyan);
+  color: #e0f2fe;
+  box-shadow: var(--glow-cyan);
+}
+
+/* Boss HP Bar (Phase 24) */
+.boss-bar-wrap {
+  width: min(460px, 88%);
+  margin: 0 auto;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.boss-bar-wrap.visible {
+  display: flex;
+}
+
+.boss-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #ff85a2;
+  letter-spacing: 0.1em;
+}
+
+.boss-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(35, 6, 20, 0.88);
+  border: 1px solid rgba(255, 51, 102, 0.6);
+  overflow: hidden;
+}
+
+.boss-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ff2e93, #ff3366, #ffb703);
+  box-shadow: 0 0 12px rgba(255, 51, 102, 0.7);
+  transition: width 0.2s ease;
+}
+
+/* Mobile HUD Compression */
+@media (max-width: 780px) {
+  .hud-top-bar {
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+  }
+
+  .hud-cluster.center {
+    grid-column: 1 / -1;
+    order: 3;
+    justify-content: center;
+  }
+
+  .hud-chip {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+
+  #toast-banner {
+    top: auto;
+    bottom: 146px;
+    font-size: 0.82rem;
+  }
+}
