@@ -50,7 +50,9 @@ export class BehaviorCard {
       ? "#ffb703"
       : "#7c3aed";
 
+    const entryAlpha = Math.min(1, this.age / 0.28);
     ctx.save();
+    ctx.globalAlpha = entryAlpha;
 
     // Target connector beam & corner lock reticle
     if (this.targeted) {

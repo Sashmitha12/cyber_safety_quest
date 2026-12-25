@@ -67,11 +67,13 @@ export class HudController {
 
     this.combo.textContent = String(snapshot.comboMult);
 
-    // Hearts / Shield pips
+    // Hearts / Shield pips with accessible label
     let heartsHtml = "";
     for (let i = 0; i < snapshot.maxLives; i++) {
-      heartsHtml += `<span class="life-heart ${i >= snapshot.lives ? "lost" : ""}">♥</span>`;
+      const lost = i >= snapshot.lives;
+      heartsHtml += `<span class="life-heart ${lost ? "lost" : ""}" aria-hidden="true">♥</span>`;
     }
+    this.lives.setAttribute("aria-label", `${snapshot.lives} of ${snapshot.maxLives} lives remaining`);
     this.lives.innerHTML = heartsHtml;
 
     this.phaseLabel.textContent = `PHASE ${snapshot.phase.code} / ${GAME_CONFIG.TOTAL_PHASES} • ${snapshot.phase.name}`;
@@ -113,6 +115,11 @@ export class HudController {
     this.toastTimeout = window.setTimeout(() => {
       this.toast.classList.remove("visible");
     }, duration);
+  }
+
+  clearToast() {
+    clearTimeout(this.toastTimeout);
+    if (this.toast) this.toast.classList.remove("visible");
   }
 
   showPhaseBanner(phase) {

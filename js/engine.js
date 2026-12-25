@@ -173,6 +173,7 @@ export class GameEngine {
   togglePause() {
     if (this.state === GAME_STATES.PLAYING) {
       this.state = GAME_STATES.PAUSED;
+      this.hud.clearToast();
       this.screens.populatePause(this.phase, this.score);
       this.screens.showState(GAME_STATES.PAUSED);
     } else if (this.state === GAME_STATES.PAUSED) {
@@ -379,18 +380,19 @@ export class GameEngine {
     const pts = Math.round((GAME_CONFIG.BASE_CARD_POINTS + speedRatio * GAME_CONFIG.SPEED_BONUS_MAX) * this.comboMult);
     this.score += pts;
 
+    const popY = Math.max(185, card.y);
     if (wasSafe) {
       this.audio.playSafeCorrect(this.comboMult);
       this.hero.triggerShieldFlash();
       this.hud.flashShield();
       this.particles.burst(card.x, card.y, "#00f5a0", 22, 230, 4);
       this.particles.shockwave(card.x, card.y, "#00f5a0", 96);
-      this.particles.floatText(card.x, card.y, `SAFE +${pts}`, "#00f5a0", 19);
+      this.particles.floatText(card.x, popY, `SAFE +${pts}`, "#00f5a0", 19);
     } else {
       this.audio.playUnsafeDestroy(this.comboMult);
       this.particles.burst(card.x, card.y, "#ff3366", 26, 260, 4.2);
       this.particles.shockwave(card.x, card.y, "#ffb703", 104);
-      this.particles.floatText(card.x, card.y, `BLOCKED +${pts}`, "#ffb703", 19);
+      this.particles.floatText(card.x, popY, `BLOCKED +${pts}`, "#ffb703", 19);
     }
 
     if (this.phase.isBoss) {
@@ -418,7 +420,7 @@ export class GameEngine {
     this.particles.burst(card.x, card.y, "#ff3366", 22, 220, 4);
     this.particles.floatText(
       card.x,
-      card.y,
+      Math.max(185, card.y),
       missed ? "BREACH! -1 ♥" : "WRONG! -1 ♥",
       "#ff3366",
       20

@@ -82,7 +82,8 @@ export class WaveSpawner {
       const x = this.pickNonOverlappingX(width, cardW, state.cards);
       const speedJitter = 0.92 + Math.random() * 0.18;
       const driftAmp = phase.level >= 2 ? 16 + Math.min(28, (phase.phase - 10) * 2.4) : 0;
-      spawned.cards.push(new BehaviorCard(data, x, -46, phase.cardSpeed * speedJitter, cardW, cardH, driftAmp));
+      const spawnY = width < 780 ? 152 : 162;
+      spawned.cards.push(new BehaviorCard(data, x, spawnY, phase.cardSpeed * speedJitter, cardW, cardH, driftAmp));
       this.cardTimer = phase.spawnInterval * (0.86 + Math.random() * 0.28);
     }
 
