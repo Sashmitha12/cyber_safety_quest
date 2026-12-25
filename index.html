@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="CYBER SAFETY QUEST (G0400) — A futuristic hard-mode 2D arcade educational adventure featuring 24 escalating cybersecurity phases." />
+  <meta name="theme-color" content="#050814" />
+  <title>CYBER SAFETY QUEST (G0400)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/hud.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Full-screen 2D Canvas Arena -->
+    <canvas id="arena-canvas" aria-label="Cyber Safety Quest 2D game arena"></canvas>
+
+    <!-- Atmospheric Overlays -->
+    <div class="scanline-overlay" aria-hidden="true"></div>
+    <div class="vignette-overlay" aria-hidden="true"></div>
+    <div id="damage-vignette" class="damage-vignette" aria-hidden="true"></div>
+    <div id="shield-vignette" class="shield-vignette" aria-hidden="true"></div>
+
+    <!-- Phase Transition Splash -->
+    <div id="phase-banner" aria-live="polite">
+      <div class="pb-kicker" id="pb-kicker">PHASE 01</div>
+      <div class="pb-title" id="pb-title">BOOT SEQUENCE</div>
+      <div class="pb-sub" id="pb-sub">Identify safe &amp; unsafe behaviors</div>
+    </div>
+
+    <!-- Educational Feedback Toast -->
+    <div id="toast-banner" role="status" aria-live="polite"></div>
+
+    <!-- Active Gameplay HUD -->
+    <header id="hud" aria-label="Game status HUD">
+      <div class="hud-top-bar">
+        <div class="hud-cluster left">
+          <div class="hud-chip score">
+            <span class="k">Score</span>
+            <span class="v" id="hud-score">0</span>
+          </div>
+          <div class="hud-chip">
+            <span class="k">Lvl</span>
+            <span class="v" id="hud-level">1</span>
+          </div>
+          <div class="hud-chip correct" title="Correct answers">
+            <span class="k">OK</span>
+            <span class="v" id="hud-correct">0</span>
+          </div>
+          <div class="hud-chip wrong" title="Wrong answers">
+            <span class="k">ERR</span>
+            <span class="v" id="hud-wrong">0</span>
+          </div>
+        </div>
+
+        <div class="hud-cluster center">
+          <div class="hud-chip timer" id="hud-timer-chip">
+            <span class="k">Time</span>
+            <span class="v" id="hud-timer">60</span>
+          </div>
+        </div>
+
+        <div class="hud-cluster right">
+          <div class="hud-chip combo" id="hud-combo-chip">
+            <span class="k">x</span>
+            <span class="v" id="hud-combo">1</span>
+          </div>
+          <div class="hud-chip" aria-label="Remaining lives">
+            <span class="lives-display" id="hud-lives"></span>
+          </div>
+          <button type="button" class="btn-icon" id="btn-hud-sound" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+          <button type="button" class="btn-icon" id="btn-hud-pause" title="Pause (P)" aria-label="Pause Game">⏸</button>
+        </div>
+      </div>
+
+      <div class="hud-progress-wrap">
+        <div class="hud-phase-line">
+          <span class="hud-phase-name" id="hud-phase-label">PHASE 01 / 24 • BOOT SEQUENCE</span>
+          <span class="hud-accuracy-tag" id="hud-accuracy">ACC 100% (Target 70%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="hud-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Phase 24 Boss Health Bar -->
+      <div class="boss-bar-wrap" id="boss-bar-wrap">
+        <div class="boss-label">
+          <span>⚠ OVERLORD FIREWALL AI</span>
+          <span id="boss-hp-text">100%</span>
+        </div>
+        <div class="boss-track">
+          <div class="boss-fill" id="boss-hp-fill"></div>
+        </div>
+      </div>
+
+      <!-- High-readability Targeted Card Banner -->
+      <div class="active-card-banner" id="active-card-banner">
+        <div class="active-card-meta">
+          <span id="active-card-tag">SCANNING</span>
+          <span id="active-card-category">SECURITY</span>
+        </div>
+        <div class="active-card-text" id="active-card-text">Move under a data node to lock on!</div>
+        <div class="active-card-hint" id="active-card-hint"></div>
+      </div>
+    </header>
+
+    <!-- Bottom Controls Dock (Desktop + Mobile Touch) -->
+    <footer class="action-dock" id="action-dock" aria-label="Player controls">
+      <div class="dock-row">
+        <div class="move-pad">
+          <button type="button" class="btn-touch" id="btn-touch-left" aria-label="Move Left">◀</button>
+          <button type="button" class="btn-touch btn-pulse" id="btn-touch-pulse" aria-label="Lock / Cyber Pulse">⚡ PULSE</button>
+          <button type="button" class="btn-touch" id="btn-touch-right" aria-label="Move Right">▶</button>
+        </div>
+        <div class="answer-pad">
+          <button type="button" class="btn-classify btn-safe" id="btn-answer-safe">
+            🛡️ SAFE <span class="key-hint">1</span>
+          </button>
+          <button type="button" class="btn-classify btn-unsafe" id="btn-answer-unsafe">
+            ⚠️ UNSAFE <span class="key-hint">2</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =====================================================
+         MAIN MENU SCREEN
+         ===================================================== -->
+    <section class="screen active" id="screen-menu" aria-label="Main Menu">
+      <div class="menu-container glow-cycle">
+        <span class="brand-badge">G0400 • HARD MODE • 24 PHASES</span>
+        <img src="./assets/sprites/hero-emblem.svg" alt="Cyber Safety Quest Hero Emblem" class="hero-emblem" />
+        <h1 class="game-title glitch-title">CYBER SAFETY QUEST</h1>
+        <p class="game-subtitle">
+          Defend the neon digital arena! Intercept safe habits, shatter phishing traps,
+          survive rogue threat hazards, and conquer all <strong>24 cyber phases</strong>.
+        </p>
+
+        <div class="menu-stats-row">
+          <div class="stat-pill amber">
+            <span class="label">Best Score</span>
+            <span class="value" id="menu-best-score">0</span>
+          </div>
+          <div class="stat-pill safe">
+            <span class="label">Phases Cleared</span>
+            <span class="value" id="menu-phases-cleared">0 / 24</span>
+          </div>
+          <div class="stat-pill">
+            <span class="label">Best Accuracy</span>
+            <span class="value" id="menu-best-acc">0%</span>
+          </div>
+        </div>
+
+        <div class="menu-actions">
+          <button type="button" class="btn btn-primary-hero" id="btn-play">▶ Play Full Quest (24 Phases)</button>
+          <button type="button" class="btn btn-secondary" id="btn-levels">🗂 Level &amp; Phase Select</button>
+          <button type="button" class="btn btn-purple" id="btn-howto">📘 How to Play</button>
+          <button type="button" class="btn btn-secondary" id="btn-menu-sound">🔊 Sound: ON</button>
+          <button type="button" class="btn btn-secondary" id="btn-quick-l2">🔥 Arena Rush (60s)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         HOW TO PLAY SCREEN
+         ===================================================== -->
+    <section class="screen backdrop-heavy" id="screen-howto" aria-label="How to Play">
+      <div class="panel-wide">
+        <div class="panel-header">
+          <h2 class="section-title">How to Play — Mission Briefing</h2>
+          <button type="button" class="btn-icon" id="btn-howto-close" aria-label="Close">✕</button>
+        </div>
+
+        <div class="guide-grid">
+          <div class="info-card">
+            <h3>🎮 Controls (Desktop &amp; Mobile)</h3>
+            <ul>
+              <li><strong>Move Hero:</strong> Arrow Keys / A &amp; D (or touch/drag arena)</li>
+              <li><strong>Micro-Dodge:</strong> Up/Down or W/S to dodge sweeping lasers</li>
+              <li><strong>Lock / Pulse:</strong> Spacebar or ⚡ PULSE button</li>
+              <li><strong>Classify Safe:</strong> Click SAFE button, press 1 or Z / ←-safe</li>
+              <li><strong>Classify Unsafe:</strong> Click UNSAFE button, press 2 or X</li>
+              <li><strong>Pause:</strong> Press P or Esc anytime</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>⚔️ 24-Phase Campaign Rules</h3>
+            <ul>
+              <li><strong>Level 1 (Phases 01–10):</strong> Cyber Safety Training — target ≥70% accuracy.</li>
+              <li><strong>Level 2 (Phases 11–24):</strong> Advanced Threat Arena — target ≥80% accuracy.</li>
+              <li><strong>Hard Hazards:</strong> Dodge phishing drones, malware mines, &amp; laser sweeps!</li>
+              <li><strong>Threat Pop-Ups:</strong> Spot fake logins, prize scams, malicious files &amp; weak passwords.</li>
+              <li><strong>Combo &amp; Overclock:</strong> Streaks multiply score and spawn shield pickups.</li>
+              <li><strong>Phase 24 Boss:</strong> Defeat the Overlord AI Firewall to become a Champion!</li>
+            </ul>
+          </div>
+
+          <div class="info-card safe-card">
+            <h3>🛡️ Safe Behaviors (Shield It!)</h3>
+            <ul>
+              <li>Using long, unique strong passwords &amp; passphrases</li>
+              <li>Enabling two-factor authentication (2FA / MFA)</li>
+              <li>Updating operating systems and apps regularly</li>
+              <li>Checking for secure HTTPS websites before login</li>
+              <li>Reporting suspicious phishing messages &amp; scams</li>
+              <li>Downloading apps only from official trusted stores</li>
+            </ul>
+          </div>
+
+          <div class="info-card unsafe-card">
+            <h3>⚠️ Unsafe Behaviors (Destroy It!)</h3>
+            <ul>
+              <li>Clicking shortened or suspicious urgent links</li>
+              <li>Sharing OTPs, PINs, or verification codes with anyone</li>
+              <li>Reusing the same password across every account</li>
+              <li>Opening unknown email attachments (.exe, .zip, .scr)</li>
+              <li>Doing banking on unsecured public Wi-Fi</li>
+              <li>Accepting unknown friend requests or fake prize offers</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary-hero" id="btn-howto-play">▶ Launch Mission</button>
+          <button type="button" class="btn btn-secondary" id="btn-howto-back">← Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         LEVEL & 24-PHASE SELECTION SCREEN
+         ===================================================== -->
+    <section class="screen backdrop-heavy" id="screen-levels" aria-label="Level and Phase Selection">
+      <div class="panel-wide">
+        <div class="panel-header">
+          <h2 class="section-title">Level &amp; 24-Phase Sector Select</h2>
+          <button type="button" class="btn-icon" id="btn-levels-close" aria-label="Close">✕</button>
+        </div>
+
+        <div class="level-cards">
+          <button type="button" class="level-card" id="btn-start-level1">
+            <span class="level-tag">Level 1 • Training • Phases 01–10</span>
+            <h3>Cyber Safety Training</h3>
+            <p>
+              Guided onboarding with single-card focus, visual security hints, escalating speeds,
+              and 10 structured training phases covering core cyber hygiene.
+            </p>
+            <div class="level-meta">
+              <span>🎯 ≥ 70% Accuracy</span>
+              <span>🛡️ 5 Lives</span>
+              <span>⏱ 90s Sector Run</span>
+            </div>
+          </button>
+
+          <button type="button" class="level-card hard" id="btn-start-level2">
+            <span class="level-tag hard">Level 2 • Hard Arena • Phases 11–24</span>
+            <h3>Advanced Cyber Threat Arena</h3>
+            <p>
+              Simultaneous data nodes, phishing pop-ups, fake login URLs, scam prizes,
+              password labs, malware drones, lasers, and the 60-second challenge timer!
+            </p>
+            <div class="level-meta">
+              <span>🎯 ≥ 80% Accuracy</span>
+              <span>⏱ 60s Challenge</span>
+              <span>💀 High Threat</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="hud-phase-line" style="margin-bottom: 6px;">
+          <span class="hud-phase-name">ALL 24 PLAYABLE PHASES (CLICK ANY SECTOR TO LAUNCH)</span>
+          <button type="button" class="btn-icon" style="width:auto;padding:0 10px;height:28px;font-size:0.7rem;" id="btn-reset-progress" title="Reset saved progress">↺ Reset Data</button>
+        </div>
+        <div class="phase-grid" id="phase-grid"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-levels-back">← Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAUSE SCREEN
+         ===================================================== -->
+    <section class="screen backdrop-blur" id="screen-pause" aria-label="Game Paused">
+      <div class="panel-narrow">
+        <span class="brand-badge">SYSTEM SUSPENDED</span>
+        <h2 class="section-title" style="margin-top: 10px;">Paused</h2>
+        <p class="game-subtitle" id="pause-phase-info" style="margin: 8px auto 16px;">Phase 01 • Score 0</p>
+        <div class="btn-row" style="flex-direction: column;">
+          <button type="button" class="btn btn-primary-hero" id="btn-resume">▶ Resume Game</button>
+          <button type="button" class="btn btn-secondary" id="btn-pause-restart">↺ Restart Current Level</button>
+          <button type="button" class="btn btn-secondary" id="btn-pause-levels">🗂 Switch Phase</button>
+          <button type="button" class="btn btn-danger" id="btn-pause-menu">⌂ Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         LEVEL / PHASE COMPLETED SCREEN
+         ===================================================== -->
+    <section class="screen backdrop-heavy" id="screen-level-complete" aria-label="Level Completed">
+      <div class="panel-narrow">
+        <span class="brand-badge" style="border-color: var(--neon-safe); color: var(--neon-safe);">SECTOR SECURED</span>
+        <h2 class="section-title" id="lc-title" style="margin-top: 10px; color: var(--neon-safe);">Level Completed!</h2>
+        <p class="game-subtitle" id="lc-subtitle" style="margin: 6px auto;">Firewall integrity verified.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="s-label">Score</div><div class="s-val" id="lc-score">0</div></div>
+          <div class="stat-box safe"><div class="s-label">Accuracy</div><div class="s-val" id="lc-acc">0%</div></div>
+          <div class="stat-box"><div class="s-label">Correct</div><div class="s-val" id="lc-correct">0</div></div>
+          <div class="stat-box danger"><div class="s-label">Wrong</div><div class="s-val" id="lc-wrong">0</div></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary-hero" id="btn-lc-next">▶ Enter Next Level / Phase</button>
+          <button type="button" class="btn btn-secondary" id="btn-lc-restart">↺ Replay</button>
+          <button type="button" class="btn btn-secondary" id="btn-lc-menu">⌂ Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         GAME OVER SCREEN
+         ===================================================== -->
+    <section class="screen backdrop-heavy" id="screen-gameover" aria-label="Game Over">
+      <div class="panel-narrow" style="border-color: var(--neon-unsafe); box-shadow: 0 24px 70px rgba(0,0,0,0.7), var(--glow-unsafe);">
+        <span class="brand-badge" style="border-color: var(--neon-unsafe); color: #ff85a2;">BREACH DETECTED</span>
+        <h2 class="section-title" style="margin-top: 10px; color: var(--neon-unsafe);">Game Over</h2>
+        <p class="game-subtitle" id="go-reason" style="margin: 6px auto;">Firewall breached before objective was met.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="s-label">Score</div><div class="s-val" id="go-score">0</div></div>
+          <div class="stat-box danger"><div class="s-label">Accuracy</div><div class="s-val" id="go-acc">0%</div></div>
+          <div class="stat-box safe"><div class="s-label">Correct</div><div class="s-val" id="go-correct">0</div></div>
+          <div class="stat-box gold"><div class="s-label">Phase Reached</div><div class="s-val" id="go-phase">01</div></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary-hero" id="btn-go-restart">↺ Try Again</button>
+          <button type="button" class="btn btn-secondary" id="btn-go-levels">🗂 Select Phase</button>
+          <button type="button" class="btn btn-secondary" id="btn-go-menu">⌂ Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FINAL VICTORY SCREEN
+         ===================================================== -->
+    <section class="screen backdrop-heavy" id="screen-victory" aria-label="Final Victory">
+      <div class="panel-narrow" style="border-color: var(--neon-safe); box-shadow: 0 24px 70px rgba(0,0,0,0.7), var(--glow-safe);">
+        <img src="./assets/sprites/hero-emblem.svg" alt="Champion Emblem" class="hero-emblem" style="width: 68px; height: 68px;" />
+        <h2 class="section-title" style="color: var(--neon-safe);">Mission Complete!</h2>
+        <div class="victory-banner">
+          CYBER HERO UNLOCKED! YOU ARE NOW A CYBER SAFETY CHAMPION!
+        </div>
+        <p class="game-subtitle" style="margin: 4px auto;">
+          You neutralized every phishing storm, scam, malware trap, and the Overlord AI Firewall!
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box gold"><div class="s-label">Final Score</div><div class="s-val" id="vic-score">0</div></div>
+          <div class="stat-box safe"><div class="s-label">Final Accuracy</div><div class="s-val" id="vic-acc">0%</div></div>
+          <div class="stat-box"><div class="s-label">Best Score</div><div class="s-val" id="vic-best">0</div></div>
+          <div class="stat-box"><div class="s-label">Max Combo</div><div class="s-val" id="vic-combo">0</div></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary-hero" id="btn-vic-replay">▶ Play Again</button>
+          <button type="button" class="btn btn-secondary" id="btn-vic-levels">🗂 Phase Select</button>
+          <button type="button" class="btn btn-secondary" id="btn-vic-menu">⌂ Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         INTERACTIVE THREAT POP-UP MODAL (Level 2 / Phases 11–24)
+         ===================================================== -->
+    <section class="screen backdrop-blur" id="screen-threat" aria-label="Interactive Cyber Threat Challenge" style="z-index: var(--z-modal);">
+      <div class="threat-modal" id="threat-modal-card">
+        <div class="threat-timer-bar"><div class="threat-timer-fill" id="threat-timer-fill"></div></div>
+        <div class="threat-badge" id="threat-badge">⚠ PHISHING ALERT</div>
+        <h3 class="threat-title" id="threat-title">Suspicious Pop-Up Detected</h3>
+        <div class="threat-artifact" id="threat-artifact">http://paypa1-security-check.xyz/login</div>
+        <p class="threat-prompt" id="threat-prompt">Select the safest action immediately!</p>
+        <div class="threat-choices" id="threat-choices"></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
